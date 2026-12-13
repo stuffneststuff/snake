@@ -6,29 +6,47 @@
 </head>
 <body>
   <div id="signin"></div>
-  <pre id="status">Checking session..</pre>
+  <pre id="status">Checking session...</pre>
 
   <script src="https://stuffnest.org/stuffnest-signin.js"></script>
   <script>
-    const API_BASE = "https://stuffnest.onrender.com/";
+    const API_BASE = "https://stuffnest.onrender.com".replace(/\/+$/, "");
     const CLIENT_ID = "sn_7cd01548238a4971aa6a";
     const SIGNIN_URL = "https://stuffnest.org/signin.html";
 
     const statusEl = document.getElementById("status");
+    let currentNonce = null;
 
     async function loadMe() {
-      const res = await fetch(`${API_BASE}/me`, { credentials: "include" });
-      statusEl.textContent = res.ok
-        ? "Logged in: " + JSON.stringify(await res.json(), null, 2)
-        : "Not logged in";
+      try {
+        const res = await fetch(`${API_BASE}/me`, { credentials: "include" });
+        statusEl.textContent = res.ok
+          ? "Logged in: " + JSON.stringify(await res.json(), null, 2)
+          : "Not logged in";
+      } catch (err) {
+        statusEl.textContent = "Cannot reach backend (/me): " + err.message;
+      }
+    }
+
+    async function fetchNonce() {
+      try {
+        const res = await fetch(`${API_BASE}/auth/nonce`, { credentials: "include" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        currentNonce = data.nonce || null;
+      } catch (err) {
+        statusEl.textContent += "\nNonce fetch failed: " + err.message;
+      }
     }
 
     async function initApp() {
       await loadMe();
+      await fetchNonce();
 
-      // Fetch nonce before click so popups aren't blocked
-      const nonceRes = await fetch(`${API_BASE}/auth/nonce`, { credentials: "include" });
-      const { nonce } = await nonceRes.json();
+      if (!window.StuffnestSignIn) {
+        statusEl.textContent += "\nStuffnestSignIn SDK did not load.";
+        return;
+      }
 
       StuffnestSignIn.init({
         clientId: CLIENT_ID,
@@ -36,7 +54,7 @@
       });
 
       StuffnestSignIn.renderButton("#signin", {
-        nonce: () => nonce,
+        nonce: () => currentNonce,
         onSuccess: async ({ token }) => {
           const res = await fetch(`${API_BASE}/auth/stuffnest`, {
             method: "POST",
