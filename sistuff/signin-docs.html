@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070816">
+<title>Sign in with Stuffnest: Developer docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--text:#f5f6ff;--mute:#b3b8d8;--faint:#8087ad;--accent:#7c6cff;--accent2:#3ea6ff;--amber:#ffb020;--danger:#ff5468;--ok:#2ed39a;
+  --line:rgba(255,255,255,.11);--rim:inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.05);
+  --disp:'Plus Jakarta Sans','Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:#070816}
+body{margin:0;color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(42% 40% at 8% 0%,rgba(124,108,255,.55),transparent 70%),radial-gradient(38% 38% at 100% 6%,rgba(62,166,255,.34),transparent 70%),
+  radial-gradient(46% 46% at 85% 100%,rgba(255,138,92,.24),transparent 70%),radial-gradient(36% 40% at 0% 100%,rgba(25,211,197,.22),transparent 70%),#070816;background-attachment:fixed}
+a{color:#9fc4ff}
+.layout{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;max-width:1220px;margin:0 auto;padding:22px}
+/* sidebar */
+aside{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;padding:20px 14px 16px;border-radius:26px;border:1px solid var(--line);
+  background:var(--glass,linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04))),rgba(14,16,38,.42);-webkit-backdrop-filter:blur(30px) saturate(175%);backdrop-filter:blur(30px) saturate(175%);box-shadow:var(--rim),0 24px 60px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px;font:800 17px var(--disp);letter-spacing:-.01em}
+.brand small{display:block;font:500 11.5px Inter;color:var(--faint);letter-spacing:.02em}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,#8b7dff,#3ea6ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(100,110,255,.5)}
+nav h4{margin:14px 10px 5px;font:700 11px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+nav a{display:block;padding:7px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;border:1px solid transparent;transition:background .15s,color .15s}
+nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+nav a.on{color:#fff;background:linear-gradient(135deg,rgba(124,108,255,.34),rgba(62,166,255,.14));border-color:rgba(255,255,255,.16);box-shadow:var(--rim)}
+/* content */
+main{min-width:0}
+section{padding:6px 0 28px}
+.hero{padding:34px 34px 30px;margin-bottom:22px}
+.glass{border:1px solid rgba(255,255,255,.18);border-radius:28px;background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.15),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(16,18,42,.55);
+  -webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);box-shadow:var(--rim),0 26px 70px rgba(0,0,0,.45)}
+.eyebrow{display:inline-block;padding:4px 12px;border-radius:999px;font:700 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#cfd3ff;background:rgba(124,108,255,.22);border:1px solid rgba(255,255,255,.18)}
+h1{font:800 clamp(32px,5vw,46px)/1.08 var(--disp);letter-spacing:-.03em;margin:14px 0 12px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#a79bff,#5fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--mute);max-width:60ch;margin:0 0 22px}
+h2{font:800 28px/1.2 var(--disp);letter-spacing:-.02em;margin:0 0 10px}
+h3{font:700 18px var(--disp);margin:26px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px;color:var(--mute)} li{color:var(--mute);margin:4px 0}
+strong,b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border-radius:999px;font-size:13px;color:var(--mute);background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:var(--rim)}
+code{font:500 .86em var(--mono);padding:2px 7px;border-radius:8px;background:rgba(0,0,0,.32);border:1px solid var(--line);color:#e5e7ff}
+.note{display:flex;gap:12px;padding:14px 16px;margin:16px 0;border-radius:18px;background:rgba(255,176,32,.09);border:1px solid rgba(255,176,32,.35);color:#ffe3a8}
+.note.info{background:rgba(62,166,255,.09);border-color:rgba(62,166,255,.35);color:#cfe6ff}
+.note.bad{background:rgba(255,84,104,.09);border-color:rgba(255,84,104,.4);color:#ffd2d8}
+.note b{color:inherit}.note>div>:last-child{margin-bottom:0}.note p{color:inherit}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:12px;margin:18px 0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.045);box-shadow:var(--rim)}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--disp);color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.steps b{display:block;margin-bottom:2px}
+.who{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:#cfd3ff;background:rgba(124,108,255,.25);vertical-align:1px}
+/* code */
+.code{position:relative;margin:14px 0 18px;border-radius:18px;border:1px solid var(--line);background:rgba(6,7,20,.7);overflow:hidden;box-shadow:var(--rim)}
+.code .bar{display:flex;align-items:center;gap:6px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04)}
+.code .bar span.t{font:600 12px var(--mono);color:var(--faint);margin-right:auto}
+.code pre{margin:0;padding:15px 16px;overflow:auto;font:400 13.4px/1.62 var(--mono);color:#dfe2ff;tab-size:2}
+.tabs{display:flex;gap:4px;margin-right:auto}
+.tabs button,.copy{all:unset;cursor:pointer;padding:4px 11px;border-radius:999px;font:600 12px Inter;color:var(--mute);border:1px solid transparent}
+.tabs button[aria-selected=true]{color:#fff;background:linear-gradient(135deg,rgba(124,108,255,.5),rgba(62,166,255,.3));border-color:rgba(255,255,255,.2)}
+.copy{border-color:var(--line);background:rgba(255,255,255,.06)}.copy:hover{color:#fff;background:rgba(255,255,255,.12)}
+.tabs button:focus-visible,.copy:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.k{color:#b9a8ff;font-weight:500}.s{color:#8ee8c0}.c{color:#7a82aa;font-style:italic}.n{color:#ffcf7a}.f{color:#7cc4ff}
+/* tables */
+.tbl{overflow:auto;margin:14px 0 20px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font:700 12px var(--disp);letter-spacing:.07em;text-transform:uppercase;color:var(--faint);background:rgba(255,255,255,.04)}
+tr:last-child td{border-bottom:0} td{color:var(--mute)} td:first-child{white-space:nowrap}
+/* playground */
+.play{padding:24px}
+label{display:block;font:600 13px Inter;color:var(--mute);margin:0 0 6px}
+input.f{width:100%;padding:11px 13px;margin-bottom:14px;border-radius:13px;color:var(--text);font:14px var(--mono);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+input.f:focus{border-color:rgba(124,108,255,.8);box-shadow:0 0 0 4px rgba(124,108,255,.22);outline:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out{min-height:90px;margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);font:13px/1.6 var(--mono);color:#cfd3ff;white-space:pre-wrap;word-break:break-all}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.flow div{padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px;color:var(--mute);text-align:center;box-shadow:var(--rim)}
+.flow b{display:block;font:700 13px var(--disp);color:#fff;margin-bottom:2px}
+footer{padding:20px 4px 40px;color:var(--faint);font-size:13px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:12px}aside{position:static;max-height:none}.row{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.hero{padding:24px 20px}nav{display:flex;flex-wrap:wrap;gap:2px}nav h4{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){aside,.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#14162e}}
+</style></head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><span class="mark"><svg width="15" height="19" viewBox="0 0 22 28" aria-hidden="true"><path d="M2 2 L2 22 L7.5 17.2 L11.2 25.5 L14.6 24 L11 15.8 L18.5 15.8 Z" fill="#ffb020" stroke="#1b1300" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div>Stuffnest<small>Developer docs</small></div></div>
+  <nav id="nav" aria-label="Documentation">
+    <h4>Start</h4><a href="#overview">Overview</a><a href="#how">How it works</a><a href="#quickstart">Quick start</a>
+    <h4>Reference</h4><a href="#sdk">Browser SDK</a><a href="#verify">Verify API</a><a href="#token">Token &amp; claims</a><a href="#errors">Errors</a>
+    <h4>Guides</h4><a href="#anywhere">Sign in anywhere</a><a href="#security">Security checklist</a><a href="#hosting">Set up &amp; register apps</a>
+    <h4>Try it</h4><a href="#playground">Playground</a><a href="#faq">FAQ</a>
+  </nav>
+</aside>
+
+<main>
+<section id="overview" class="glass hero">
+  <span class="eyebrow">Sign in with Stuffnest</span>
+  <h1>Let people log in to <em>your site</em> with their Stuffnest account.</h1>
+  <p class="lead">One button, one popup, one server call. You never see or store a password, and a verified login ID comes back that you can use as your user key.</p>
+  <div id="hero-btn"></div>
+  <div class="chips"><span class="chip">Popup or redirect</span><span class="chip">5-minute, single-use tokens</span><span class="chip">No dependencies</span><span class="chip">Works with any backend</span></div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p>Your page opens a Stuffnest sign-in window. The person signs in there, on the Stuffnest domain, never on your page. Your page gets back a short-lived <b>token</b>, hands it to your server, and your server asks Stuffnest who it belongs to.</p>
+  <div class="flow"><div><b>1. Your page</b>opens the popup with your <code>client_id</code></div><div><b>2. Stuffnest</b>signs the person in and asks to continue</div><div><b>3. Your page</b>receives a token via <code>postMessage</code></div><div><b>4. Your server</b>verifies it and starts a session</div></div>
+  <div class="note info"><div><b>The token is not proof by itself.</b><p>Anyone can hold a token string. Only your server, which knows the <code>client_secret</code>, can turn one into a verified identity, so always verify server-side.</p></div></div>
+</section>
+
+<section id="quickstart">
+  <h2>Quick start</h2>
+  <ol class="steps">
+    <li><b>Get a client ID and secret <span class="who">Stuffnest owner</span></b>Ask whoever runs Stuffnest to register your site and its exact origins (for example <code>https://shop.example.com</code>). You get a <code>client_id</code> (public) and a <code>client_secret</code> (server-only). <a href="#hosting">How registration works</a>.</li>
+    <li><b>Add the button <span class="who">Your page</span></b>Load the SDK, initialise it, and render the button anywhere you like.</li>
+    <li><b>Verify on your server <span class="who">Your server</span></b>Send the token to your backend, call <code>verifySignIn</code>, and start your own session from the result.</li>
+  </ol>
+
+  <h3>Step 2: the button</h3>
+  <div class="code" data-lang="html"><div class="bar"><span class="t">index.html</span><button class="copy">Copy</button></div><pre>&lt;div id="signin"&gt;&lt;/div&gt;
+&lt;script src="stuffnest-signin.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  StuffnestSignIn.init({
+    clientId: "{{CLIENT_ID}}",
+    signInUrl: "{{SIGNIN_URL}}"
+  });
+
+  StuffnestSignIn.renderButton("#signin", {
+    onSuccess: async ({ token, nonce }) =&gt; {
+      const res = await fetch("/auth/stuffnest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, nonce })
+      });
+      if (res.ok) location.reload();            // your server set a session cookie
+    },
+    onError: e =&gt; console.warn("Sign-in failed:", e.code)
+  });
+&lt;/script&gt;</pre></div>
+
+  <h3>Step 3: verify on your server</h3>
+  <div class="code" data-tabs="node,python,php,curl"><div class="bar"><div class="tabs" role="tablist"></div><button class="copy">Copy</button></div>
+<pre data-tab="node" data-lang="js">// Node 18+ / Express
+app.post("/auth/stuffnest", express.json(), async (req, res) =&gt; {
+  const r = await fetch(process.env.STUFFNEST_API, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "verifySignIn",
+      token: req.body.token,
+      nonce: req.session.nonce,            // the nonce YOUR server issued (see Security)
+      client_id: process.env.STUFFNEST_CLIENT_ID,
+      client_secret: process.env.STUFFNEST_CLIENT_SECRET
+    })
+  });
+  const v = await r.json();
+  if (!v.valid) return res.status(401).json({ error: v.error });
+
+  // v.sub is the verified login ID. Use it as your user key.
+  req.session.userId = "stuffnest:" + v.sub;
+  res.json({ ok: true, name: v.name });
+});</pre>
+<pre data-tab="python" data-lang="py"># Flask
+import os, json, requests
+from flask import Flask, request, session, jsonify
+
+@app.post("/auth/stuffnest")
+def stuffnest():
+    r = requests.post(os.environ["STUFFNEST_API"], data=json.dumps({
+        "action": "verifySignIn",
+        "token": request.json["token"],
+        "nonce": session.get("nonce"),
+        "client_id": os.environ["STUFFNEST_CLIENT_ID"],
+        "client_secret": os.environ["STUFFNEST_CLIENT_SECRET"],
+    }), timeout=10)
+    v = r.json()
+    if not v.get("valid"):
+        return jsonify(error=v.get("error")), 401
+    session["user_id"] = "stuffnest:" + v["sub"]      # v["sub"] is the verified login ID
+    return jsonify(ok=True, name=v["name"])</pre>
+<pre data-tab="php" data-lang="php">&lt;?php
+// Plain PHP
+$ch = curl_init(getenv("STUFFNEST_API"));
+curl_setopt_array($ch, [
+  CURLOPT_POST =&gt; true, CURLOPT_RETURNTRANSFER =&gt; true, CURLOPT_FOLLOWLOCATION =&gt; true, CURLOPT_TIMEOUT =&gt; 10,
+  CURLOPT_POSTFIELDS =&gt; json_encode([
+    "action" =&gt; "verifySignIn",
+    "token" =&gt; $_POST["token"],
+    "nonce" =&gt; $_SESSION["nonce"],
+    "client_id" =&gt; getenv("STUFFNEST_CLIENT_ID"),
+    "client_secret" =&gt; getenv("STUFFNEST_CLIENT_SECRET"),
+  ]),
+]);
+$v = json_decode(curl_exec($ch), true);
+if (empty($v["valid"])) { http_response_code(401); exit(json_encode(["error" =&gt; $v["error"] ?? "invalid"])); }
+$_SESSION["user_id"] = "stuffnest:" . $v["sub"];   // verified login ID</pre>
+<pre data-tab="curl" data-lang="sh"># Follow the redirect (-L) but don't force -X POST
+curl -sL "$STUFFNEST_API" \
+  -d '{"action":"verifySignIn","token":"TOKEN_FROM_BROWSER","nonce":"YOUR_NONCE","client_id":"{{CLIENT_ID}}","client_secret":"YOUR_SECRET"}'</pre></div>
+</section>
+
+<section id="sdk">
+  <h2>Browser SDK</h2>
+  <p>A single file, <code>stuffnest-signin.js</code>, exposes <code>window.StuffnestSignIn</code>.</p>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>What it does</th></tr>
+    <tr><td><code>init({ clientId, signInUrl })</code></td><td>Configures the SDK. <code>signInUrl</code> is where <code>signin.html</code> is hosted (https, or localhost while developing).</td></tr>
+    <tr><td><code>signIn({ nonce? })</code></td><td>Opens the popup. Returns a promise of <code>{ token, nonce, state, expiresIn }</code>. Call it from a click so the browser allows the popup.</td></tr>
+    <tr><td><code>renderButton(el, opts)</code></td><td>Adds the official button. <code>opts</code>: <code>theme</code> (<code>"dark"</code> | <code>"light"</code>), <code>text</code>, <code>nonce</code> (function returning a string), <code>onSuccess</code>, <code>onError</code>.</td></tr>
+    <tr><td><code>signInWithRedirect({ redirectUri?, nonce? })</code></td><td>Full-page flow for phones or strict popup blockers. Sends the person away and back to <code>redirectUri</code> (defaults to the current page).</td></tr>
+    <tr><td><code>handleRedirect()</code></td><td>Call on page load. Returns <code>{ token, nonce }</code> when someone just came back, <code>null</code> otherwise, and throws on failure. It also scrubs the token from the URL.</td></tr>
+    <tr><td><code>decode(token)</code></td><td>Reads claims <b>without verifying</b>. Good for debugging only.</td></tr>
+  </table></div>
+  <div class="note"><div><b>Popup blocked?</b><p><code>signIn()</code> must run straight from a click. If your <code>nonce</code> comes from your server, fetch it <i>before</i> the click and hand the button a string. Fetching on click can make browsers block the window. <code>signInWithRedirect()</code> never has this problem.</p></div></div>
+</section>
+
+<section id="verify">
+  <h2>Verify API</h2>
+  <p>Server to server. <b>Never call this from a browser</b>: it needs your <code>client_secret</code>.</p>
+  <div class="code" data-lang="http"><div class="bar"><span class="t">POST {{API_URL}}</span><button class="copy">Copy</button></div><pre>{
+  "action": "verifySignIn",
+  "token": "&lt;token from the browser&gt;",
+  "client_id": "{{CLIENT_ID}}",
+  "client_secret": "&lt;your secret&gt;",
+  "nonce": "&lt;the nonce your server issued&gt;"     // optional but recommended
+}</pre></div>
+  <p>The endpoint answers with a redirect to the result, so follow redirects (every standard HTTP client does).</p>
+  <h3>Success</h3>
+  <div class="code" data-lang="json"><div class="bar"><span class="t">200</span><button class="copy">Copy</button></div><pre>{
+  "valid": true,
+  "sub": "sam",                    // verified login ID, your stable user key
+  "name": "Sam Rivera",            // display name (user-provided)
+  "picture": "https://…/sam.png",  // https avatar, or null
+  "nonce": "…", "iat": 1760000000, "exp": 1760000300,
+  "iss": "stuffnest", "aud": "{{CLIENT_ID}}"
+}</pre></div>
+  <h3>Failure</h3>
+  <div class="code" data-lang="json"><div class="bar"><span class="t">200</span><button class="copy">Copy</button></div><pre>{ "valid": false, "error": "expired" }</pre></div>
+  <p>A token verifies <b>exactly once</b>. Verify, then start your own session. Don't keep re-verifying the same token.</p>
+</section>
+
+<section id="token">
+  <h2>Token &amp; claims</h2>
+  <p>Treat the token as an opaque string. These are the claims you get back from the Verify API.</p>
+  <div class="tbl"><table>
+    <tr><th>Claim</th><th>Meaning</th></tr>
+    <tr><td><code>sub</code></td><td><b>Verified</b> login ID. Stable, so use it as your account key. Prefix it (<code>stuffnest:sam</code>) if you support other providers.</td></tr>
+    <tr><td><code>name</code></td><td>Display name from the person's profile. <b>User-provided</b>: fine to show, never use it to identify anyone.</td></tr>
+    <tr><td><code>picture</code></td><td>Avatar URL if it's an https link, else <code>null</code>. Uploaded (embedded) avatars aren't included.</td></tr>
+    <tr><td><code>aud</code></td><td>Your <code>client_id</code>. A token minted for another site is rejected.</td></tr>
+    <tr><td><code>nonce</code></td><td>The value that was passed to <code>signIn</code>. Compare it to the one your server issued.</td></tr>
+    <tr><td><code>iat</code> / <code>exp</code></td><td>Issued / expires, in Unix seconds. Tokens live <b>5 minutes</b>.</td></tr>
+    <tr><td><code>iss</code></td><td>Always <code>"stuffnest"</code>.</td></tr>
+  </table></div>
+  <p>There is no email, no phone number, and no refresh token. After verifying, you own the session.</p>
+</section>
+
+<section id="errors">
+  <h2>Errors</h2>
+  <h3>Verify API <code>error</code></h3>
+  <div class="tbl"><table>
+    <tr><th>Code</th><th>Meaning</th></tr>
+    <tr><td><code>invalid_client</code></td><td>Wrong <code>client_id</code> or <code>client_secret</code>, or the app is disabled.</td></tr>
+    <tr><td><code>invalid_token</code></td><td>Malformed, tampered with, or minted for a different app.</td></tr>
+    <tr><td><code>expired</code></td><td>Older than 5 minutes. Ask the person to sign in again.</td></tr>
+    <tr><td><code>nonce_mismatch</code></td><td>The nonce you sent isn't the one the token carries. Treat as a failed or forged login.</td></tr>
+    <tr><td><code>already_used</code></td><td>This token was already verified once. Replays are refused.</td></tr>
+  </table></div>
+  <h3>SDK <code>error.code</code></h3>
+  <div class="tbl"><table>
+    <tr><th>Code</th><th>Meaning</th></tr>
+    <tr><td><code>popup_blocked</code></td><td>The browser blocked the window. Call from a click, or use the redirect flow.</td></tr>
+    <tr><td><code>popup_closed</code></td><td>The person closed the window.</td></tr>
+    <tr><td><code>access_denied</code></td><td>The person pressed Cancel.</td></tr>
+    <tr><td><code>timeout</code></td><td>No answer within 10 minutes.</td></tr>
+    <tr><td><code>state_mismatch</code></td><td>(Redirect flow) the response didn't match a request this browser made.</td></tr>
+    <tr><td><code>invalid_response</code></td><td>The sign-in page replied with something unexpected.</td></tr>
+    <tr><td><code>not_initialized</code>, <code>bad_config</code>, <code>bad_nonce</code></td><td>Setup mistakes: see <code>error.message</code>.</td></tr>
+  </table></div>
+  <p>If the sign-in window itself says <b>Unknown website</b> or <b>Not allowed here</b>, the <code>client_id</code> isn't registered, or the page's exact origin (scheme + host + port) isn't on the app's list.</p>
+</section>
+
+<section id="anywhere">
+  <h2>Sign in anywhere on your site</h2>
+  <p>There's no special page. Call <code>signIn()</code> from anything a person clicks, then carry on with what they were doing. That makes "sign in to comment", "sign in to buy", or "sign in to save" a single step with no navigation.</p>
+  <div class="code" data-lang="js"><div class="bar"><span class="t">sign in when it's needed</span><button class="copy">Copy</button></div><pre>async function requireLogin() {
+  if (window.currentUser) return window.currentUser;            // already signed in
+  const { token, nonce } = await StuffnestSignIn.signIn({ nonce: window.serverNonce });
+  const res = await fetch("/auth/stuffnest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, nonce }) });
+  if (!res.ok) throw new Error("login failed");
+  return (window.currentUser = await res.json());
+}
+
+commentButton.onclick = async () =&gt; {
+  const user = await requireLogin();      // pops the window only if needed
+  postComment(user);                      // then continue
+};</pre></div>
+  <h3>Phones and strict browsers: redirect</h3>
+  <div class="code" data-lang="js"><div class="bar"><span class="t">redirect flow</span><button class="copy">Copy</button></div><pre>// on the login button
+loginButton.onclick = () =&gt; StuffnestSignIn.signInWithRedirect({ redirectUri: location.href });
+
+// on every page load
+try {
+  const r = StuffnestSignIn.handleRedirect();   // null if we didn't just come back
+  if (r) sendToServer(r.token, r.nonce);
+} catch (e) { console.warn(e.code); }</pre></div>
+  <p>Register every address you use as an origin (the <code>redirectUri</code>'s origin must be on the list too).</p>
+</section>
+
+<section id="security">
+  <h2>Security checklist</h2>
+  <ul>
+    <li><b>Verify on the server, every time.</b> Never trust <code>decode()</code> or anything the browser tells you.</li>
+    <li><b>Keep <code>client_secret</code> on the server.</b> Environment variable, never in your HTML, JS bundle or repo. Lost or leaked? Rotate it (see <a href="#hosting">Set up</a>).</li>
+    <li><b>Issue the nonce yourself.</b> Generate a random value, store it in the session, pass it to <code>signIn({ nonce })</code>, and send the same stored value to <code>verifySignIn</code>. It stops someone from logging you in as them with a token they obtained elsewhere.</li>
+    <li><b>Use https</b> everywhere except <code>localhost</code> while developing.</li>
+    <li><b>Register exact origins only.</b> No wildcards. Use a separate app (and secret) for staging and production.</li>
+    <li><b>Key your users on <code>sub</code></b>, never on <code>name</code>.</li>
+  </ul>
+  <h3>What Stuffnest does for you</h3>
+  <ul>
+    <li>Passwords are typed only into the Stuffnest sign-in window, which shows your site's name and address and refuses to render inside a frame.</li>
+    <li>Tokens are signed, bound to your <code>client_id</code>, expire after 5 minutes and verify once.</li>
+    <li>The result is posted only to the origin registered for your app.</li>
+    <li>Eight wrong passwords for a login ID pause sign-in for that ID for 15 minutes.</li>
+  </ul>
+</section>
+
+<section id="hosting">
+  <h2>Set up &amp; register apps</h2>
+  <p>For whoever runs Stuffnest.</p>
+  <ol class="steps">
+    <li><b>Update the backend</b>Paste the new <code>Code.gs</code> into your Apps Script project, then <b>Deploy → Manage deployments → Edit → New version</b>. It adds the <code>SignInApps</code> tab automatically.</li>
+    <li><b>Host the sign-in page</b>Put <code>signin.html</code> and <code>stuffnest-signin.js</code> on your site (next to <code>stuffchat.html</code> is fine). Check <code>CONFIG.API_URL</code> at the top of <code>signin.html</code> matches your web app URL.</li>
+    <li><b>Register a website</b>In Apps Script open <code>registerSignInApp()</code>, set <code>NAME</code> and <code>ORIGINS</code>, pick the function and press <b>Run</b>. Read the <b>Execution log</b>: it prints the <code>client_id</code> and the <code>client_secret</code> <b>once</b>. Only a hash of the secret is stored.</li>
+    <li><b>Hand over</b>Give the developer the <code>client_id</code>, the <code>client_secret</code> (privately), the <code>signInUrl</code>, and the SDK file.</li>
+  </ol>
+  <div class="tbl"><table>
+    <tr><th>To…</th><th>Do this</th></tr>
+    <tr><td>Add or change origins</td><td>Edit the app's row in the <code>SignInApps</code> tab (column C, comma-separated).</td></tr>
+    <tr><td>Rotate a secret</td><td>Run <code>rotateSignInSecret()</code> with the app's <code>client_id</code>. The old secret stops working immediately.</td></tr>
+    <tr><td>Switch an app off</td><td>Set its Status cell (column F) to <code>disabled</code>.</td></tr>
+  </table></div>
+  <div class="note info"><div><b>Accounts</b><p>People sign in with the same login ID and password they use for Stuffchat. An account created before server-side proofs existed is upgraded automatically the first time it signs in this way.</p></div></div>
+</section>
+
+<section id="playground">
+  <h2>Playground</h2>
+  <p>Try the real flow. This page's address must be on your app's origin list for the popup to accept it.</p>
+  <div class="glass play">
+    <div class="row"><div><label for="pg-client">client_id</label><input id="pg-client" class="f" placeholder="sn_…" spellcheck="false"></div>
+    <div><label for="pg-url">signInUrl</label><input id="pg-url" class="f" spellcheck="false"></div></div>
+    <div id="pg-btn"></div>
+    <div class="out" id="pg-out" aria-live="polite">Result appears here.</div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--faint)">Claims below are decoded <b>without verification</b>. Your server must verify.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <h3>Can I get the person's email?</h3><p>No. Stuffnest accounts don't have one. You receive a login ID, a display name and, when available, an avatar link.</p>
+  <h3>Do I need a backend?</h3><p>Yes. Verification needs your <code>client_secret</code>, which can't live in a browser. Any language that can make an HTTPS request will do.</p>
+  <h3>How long should my own session last?</h3><p>Up to you. Stuffnest doesn't issue refresh tokens or manage your sessions. Once verified, you decide.</p>
+  <h3>Can the same person be signed in on several of my pages?</h3><p>Yes. Call <code>signIn()</code> wherever you need it, see <a href="#anywhere">Sign in anywhere</a>.</p>
+  <h3>What if someone changes their display name?</h3><p>You get the current one at their next sign-in. <code>sub</code> doesn't change.</p>
+</section>
+<footer>Sign in with Stuffnest · SDK v<span id="v"></span></footer>
+</main>
+</div>
+
+<script src="stuffnest-signin.js"></script>
+<script>
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbzXSqjCpqSKt_9B0CP_gV-Cx140fDPZEiT9QrhTfH746_OdYyAe1iUUoDRFh8imWVCY/exec",
+  SIGNIN_URL: new URL("signin.html", location.href).href,   // docs sit next to signin.html by default
+  CLIENT_ID: "sn_YOUR_CLIENT_ID"
+};
+
+(function () {
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  document.getElementById("v").textContent = StuffnestSignIn.version;
+
+  /* ---- placeholders in code samples follow the playground inputs ---- */
+  const vals = () => ({ CLIENT_ID: $("#pg-client").value.trim() || CONFIG.CLIENT_ID, SIGNIN_URL: $("#pg-url").value.trim() || CONFIG.SIGNIN_URL, API_URL: CONFIG.API_URL });
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+  /* ---- tiny syntax highlighter (strings, comments, numbers, keywords) ---- */
+  const KW = /\b(const|let|var|function|async|await|return|if|else|new|import|from|def|class|throw|try|catch|true|false|null|None|True|False|empty|echo|exit|curl|app|StuffnestSignIn)\b/g;
+  function hl(src, lang) {
+    if (lang === "html" || lang === "http") return src;
+    const body = esc(src);
+    return body.replace(/(\/\/[^\n]*|(?<![\w&:])#[^\n]*)|(&quot;|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d{3,}\b)/g, (all, c, s, n) =>
+      c ? '<span class="c">' + c + '</span>' : s ? '<span class="s">' + s + '</span>' : '<span class="n">' + n + '</span>');
+  }
+  function fill(t) { const v = vals(); return t.replace(/\{\{(\w+)\}\}/g, (_, k) => v[k] || ""); }
+
+  $$(".code").forEach(box => {
+    const pres = $$("pre", box);
+    pres.forEach(p => { p._raw = p.textContent; p._lang = p.dataset.lang || box.dataset.lang || ""; });
+    const paint = () => pres.forEach(p => {
+      const text = fill(p._raw);
+      if (p._lang === "html") p.innerHTML = esc(text).replace(/(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?[\w-]+)|("[^"\n]*")|(\/\/[^\n]*)/g,
+        (all, cm, tag, str, c) => cm ? '<span class="c">' + cm + '</span>' : tag ? '<span class="k">' + tag + '</span>' : str ? '<span class="s">' + str + '</span>' : '<span class="c">' + c + '</span>');
+      else p.innerHTML = hl(text, p._lang);
+    });
+    box._paint = paint; paint();
+    const tabs = box.dataset.tabs;
+    if (tabs) {
+      const bar = $(".tabs", box), names = { node: "Node", python: "Python", php: "PHP", curl: "curl" };
+      tabs.split(",").forEach((t, i) => {
+        const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = names[t] || t; b.setAttribute("aria-selected", i === 0);
+        b.onclick = () => { $$("button", bar).forEach(x => x.setAttribute("aria-selected", x === b)); pres.forEach(p => p.hidden = p.dataset.tab !== t); };
+        bar.appendChild(b);
+      });
+      pres.forEach((p, i) => p.hidden = i !== 0);
+    }
+    $(".copy", box).onclick = e => {
+      const p = pres.find(x => !x.hidden) || pres[0];
+      navigator.clipboard.writeText(fill(p._raw)).then(() => { e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1400); });
+    };
+  });
+  // inline {{ }} in the "POST …" bar labels
+  $$(".bar .t").forEach(t => t._raw = t.textContent);
+  const repaintAll = () => { $$(".code").forEach(b => b._paint()); $$(".bar .t").forEach(t => t.textContent = fill(t._raw)); };
+
+  /* ---- scroll-spy ---- */
+  const links = $$("#nav a"), map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.remove("on")); map.get(e.target.id) && map.get(e.target.id).classList.add("on"); } }), { rootMargin: "-20% 0px -70% 0px" });
+  $$("main section").forEach(s => io.observe(s));
+
+  /* ---- playground ---- */
+  const cid = $("#pg-client"), url = $("#pg-url"), out = $("#pg-out");
+  try { cid.value = localStorage.getItem("sn_docs_client") || ""; } catch (e) {}
+  url.value = CONFIG.SIGNIN_URL;
+  const show = o => { out.textContent = typeof o === "string" ? o : JSON.stringify(o, null, 2); };
+  let btnHost = $("#pg-btn");
+  function mountButtons() {
+    btnHost.innerHTML = ""; $("#hero-btn").innerHTML = "";
+    const id = cid.value.trim();
+    try { localStorage.setItem("sn_docs_client", id); } catch (e) {}
+    if (!id) { const p = document.createElement("p"); p.style.cssText = "margin:0 0 6px;font-size:14px"; p.textContent = "Enter your client_id above to enable the button."; btnHost.appendChild(p); }
+    try {
+      StuffnestSignIn.init({ clientId: id || "sn_unset", signInUrl: url.value.trim() || CONFIG.SIGNIN_URL });
+      const opts = {
+        onSuccess: r => { show({ received: "token", expiresInSeconds: r.expiresIn, nonce: r.nonce, claimsUnverified: StuffnestSignIn.decode(r.token), tokenPreview: r.token.slice(0, 40) + "…" }); location.hash = "#playground"; },
+        onError: e => { show("Sign-in ended: " + e.code + "\n" + e.message); location.hash = "#playground"; }
+      };
+      // the hero button is always visible; without a client_id it explains instead of opening a popup
+      const guard = () => id ? undefined : Promise.reject(Object.assign(new Error("Enter your client_id in the Playground first."), { code: "no_client_id" }));
+      if (id) StuffnestSignIn.renderButton(btnHost, opts);
+      StuffnestSignIn.renderButton("#hero-btn", Object.assign({}, opts, { nonce: guard }));
+    } catch (e) { show(e.message); }
+    repaintAll();
+  }
+  cid.addEventListener("input", mountButtons); url.addEventListener("change", mountButtons);
+  mountButtons();
+})();
+</script>
+</body></html>
