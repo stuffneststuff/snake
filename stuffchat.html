@@ -1145,7 +1145,7 @@ a.btn{text-decoration:none; color:#fff;}
 /* =========================================================================
    CONFIG
    ========================================================================= */
-const API_URL = "https://script.google.com/macros/s/AKfycbzXSqjCpqSKt_9B0CP_gV-Cx140fDPZEiT9QrhTfH746_OdYyAe1iUUoDRFh8imWVCY/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwGaR0gke-S_NkDSTQYKQd1pCAVwWV7mv5xi8HcyhSAfQ5DuSRRy-y4FCDJ-nrIPV04YA/exec";
 // DIR_KEY encrypts the Directory/Users "envelope" so raw JSON isn't sitting
 // in plain sight in the spreadsheet UI. It is NOT a secret: it ships in this
 // public file, so treat envelope confidentiality as zero against anyone who
@@ -1159,11 +1159,11 @@ const PBKDF2_ITERATIONS = 150000;
    These values aren't secret - they identify your project; your database
    RULES (see FIREBASE_SETUP.md) are what protect it.                      */
 let FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://PASTE_YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyA4jI_10yOOb0KVDfDGS0ZohxN1vMybjkw",
+  authDomain: "stuffchat-e58cf.firebaseapp.com",
+  databaseURL: "https://stuffchat-e58cf-default-rtdb.firebaseio.com",
+  projectId: "stuffchat-e58cf",
+  appId: "1:599696873946:web:af8a30bec9aa1821c348e3"
 };
 let FIREBASE_SDK_VERSION = "10.12.2";
 let FIREBASE_MAX_CONNECTIONS = 90;
@@ -1172,11 +1172,19 @@ let MAX_CALL_PARTICIPANTS = 6;
 let ICE_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" }
-  // For calls between different networks add a TURN server here, e.g. ExpressTURN:
-  // , { urls: ["turn:relay1.expressturn.com:3478?transport=udp",
-  //            "turn:relay1.expressturn.com:3478?transport=tcp",
-  //            "turns:relay1.expressturn.com:443?transport=tcp"],
-  //     username: "YOUR_USERNAME", credential: "YOUR_PASSWORD" }
+  // Example using ExpressTURN's free tier (expressturn.com - 1TB/month free,
+  // static credentials, no server-side setup needed). Uncomment and fill in
+  // the username/credential from your ExpressTURN dashboard:
+   ,{
+    urls: [
+    
+    "turn:free.expressturn.com:3478?transport=tcp",    
+    "turn:free.expressturn.com:3478?transport=udp",
+    "turns:free.expressturn.com:443?transport=tcp"  // survives strict corporate firewalls
+  ],
+     username: "000000002107914029",
+     credential: "hr2mFedddsXNFI1G5HiHSLKp1bg="
+  }
 ];
 // Where people get the Controle extension (screen sharing requires it). Put the zip next to this page,
 // or point this at a hosted copy.
